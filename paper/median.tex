@@ -1,0 +1,150 @@
+\clearpage
+\section{From the plane to the correct real root}\label{sec:median}
+
+\subsection{A rational parameter on the axis}\label{sec:axis}
+For \(P\in\mathcal P\), continuity and
+\(L_P(X)\ge 5\|X\|_2-\sum_{p\in P}\|p\|_2\) give existence.
+Equality in the convexity inequality at an interior point of a segment
+would require equality for every summand. The triangle inequality then
+places every site on the line through the endpoints. Thus \(L_P\) is
+strictly convex. Uniqueness forces \(X_P\) to be fixed by every reflection
+preserving \(P\).
+
+Fix such a reflection. It must exchange two sites \(p,p'\), since
+otherwise all sites would be on its axis. Put
+\(M=(p+p')/2\), \(n=p-p'\), and \(e=(-n_2,n_1)\). The formulas
+\begin{equation}\label{eq:axis}
+ X=M+te+hn,\qquad
+ (t,h)=\frac{1}{n\cdot n}\big((X-M)\cdot e,(X-M)\cdot n\big)
+\end{equation}
+give a rational change of coordinates with rational inverse. Lengths in
+the new coordinates are multiplied by \(\|n\|_2\) on return to the plane.
+The axis is \(h=0\), and no normalization of \(n\) is necessary.
+Even after a rational translation of \(t\), the minimizing parameter
+\(t_*\) satisfies
+\[
+ \Q(x_P,y_P)=\Q(t_*).
+\]
+Each original coordinate is a rational affine function of \(t_*\), hence
+generates this field if its slope is nonzero and is rational otherwise.
+
+If the minimizer is a site, the degree is one. Away from the sites there
+are two cases, since the orbits have size one or two.
+With one pair \((a,\pm b)\), \(b>0\), the other three sites contribute
+a sum \(m\in\{-3,-1,1,3\}\) of signs to the derivative. Hence
+\[
+ \frac{2(t_*-a)}{\sqrt{(t_*-a)^2+b^2}}=-m .
+\]
+The left side has absolute value less than two, so \(m=\pm1\).
+Solving with this sign gives \(t_*=a-mb/\sqrt3\), of degree exactly two.
+
+\subsection{Two reflected pairs}\label{sec:sign}
+Write the sites as \((0,\pm b),(k,\pm c),(z,0)\), with \(z\in\Q\). Distinctness
+gives precisely the restriction on the two pairs in Theorem~\ref{thm:factor}.
+The axial objective is \eqref{eq:loss}. For real \(k,z\) and \(b,c>0\)
+take positive square roots and set
+\[
+ p_1=\frac{t}{\sqrt q},\qquad p_2=\frac{t-k}{\sqrt R},\qquad
+ S(t)=p_1+p_2,\qquad S'(t)=\frac{b^2}{q^{3/2}}+\frac{c^2}{R^{3/2}}>0.
+\]
+The left and right derivatives at \(z\) are \(2S(z)-1\) and \(2S(z)+1\).
+Consequently \(t_*=z\) exactly when \(|S(z)|\le\tfrac12\).
+If \(S(z)<-\tfrac12\) the minimum is to the right of \(z\), and if
+\(S(z)>\tfrac12\) it is to the left. For \(t\ne z\), strict convexity
+gives the equivalence
+\begin{equation}\label{eq:sign}
+ t=t_* \quad\Longleftrightarrow\quad
+ S(t)=-\tfrac12\sgn(t-z).
+\end{equation}
+A direct expansion of \eqref{eq:octic} yields
+\begin{equation}\label{eq:mixed}
+ \frac{F}{(qR)^2}
+ =\big(4(p_1+p_2)^2-1\big)\big(4(p_1-p_2)^2-1\big).
+\end{equation}
+Thus the nonfocal minimum is a root of \(F\). The mixed signs in
+\eqref{eq:mixed} explain why a real root alone does not certify a
+minimum. In fact the two solutions of \(S(t)=\pm1/2\) are distinct,
+since \(S\) increases from \(-2\) to \(2\). For fixed \(z\), at most
+one satisfies \eqref{eq:sign}.
+
+The coefficient of \(t^8\) in \(F\) is
+\((4+4-1)^2-4\cdot4\cdot4=-15\), independently of all parameters.
+The minimal polynomial of \(t_*\) divides \(F\) in this nonfocal case.
+Theorem~\ref{thm:factor} therefore gives degree \(2,6\), or \(8\).
+Together with \eqref{eq:axis} and the preceding cases this proves
+algebraicity, finiteness of the joint field, and the upper inclusion
+in Theorem~\ref{thm:geometry}.
+
+\subsection{Four heights}\label{sec:heights}
+For the vertices \(P_1,\ldots,P_5\) in \eqref{eq:pent} in the indicated order, let
+\(P_6=P_1\). The minima of
+\(\det(P_{i+1}-P_i,P_j-P_i)\) over the three remaining vertices are,
+successively, \(2b,8b,16b,8b,2b\). Thus every edge strictly supports
+the other three vertices on its left. The sites are distinct and
+symmetric, and for positive integral \(b\) they form a strictly convex
+lattice pentagon.
+
+Here \(k=8,\ c=b,\ z=-1\). Write \(F_b\) for \(F\) and
+\(g_b(t)=\tfrac12+S(t)\), half the derivative for \(t>-1\).
+The substitution \(t=4+x\), \(Y=x^2\) gives \(F_b(4+x)=f_b(x^2)\), where
+\begin{equation}\label{eq:even}
+\begin{aligned}
+ W_b(Y)&=(Y+16+b^2)^2-64Y,\\
+ S_b(Y)&=8\big((Y-16)^2+b^2(Y+16)\big),\\
+ f_b(Y)&=(S_b(Y)-W_b(Y))^2-64(Y-16)^2W_b(Y).
+\end{aligned}
+\end{equation}
+Indeed \(t(t-8)=Y-16\), \(W_b=qR\), and \(S_b=U+V\).
+
+If \(F_b(4+x)\) is reducible, Theorem~\ref{thm:factor} gives a
+\emph{unique} monic irreducible quadratic factor. The substitution
+\(x\mapsto-x\) must preserve it. Thus it is \(x^2-\lambda\) for some
+\(\lambda\in\Q\), and \(f_b(\lambda)=0\). Conversely any rational root
+of \(f_b\) gives a quadratic factor of \(F_b(4+x)\).
+
+\smallskip
+\noindent\emph{Degree eight, \(b=1\).}
+We have \(g_1(0)=1/2-8/\sqrt{65}<0\) and
+\(g_1(1)>1/2+1/\sqrt2-1>0\), so \(0<t_*<1\).
+Modulo \(7\), \(-f_1(Y)\) is \(Y^4+Y^3-Y^2-Y-1\), with values
+\(6,6,3,4,5,5,6\) at \(0,\ldots,6\). A rational root could be reduced
+modulo \(7\) since its denominator would divide \(15\).
+Hence \(f_1\) has no rational root. The preceding symmetry argument
+proves that \(F_1\) is irreducible.
+
+\smallskip
+\noindent\emph{Degree two, \(b=3\).}
+Put \(t=4-\sqrt7\in(1,2)\). Then \(t(8-t)=9\), so \(q=8t\) and
+\(R=8(8-t)\). The number
+\(\sqrt{(8-t)/8}-\sqrt{t/8}\) is positive and its square is
+\(1-6/8=1/4\). Hence \(g_3(t)=0\), selecting the smaller root of
+\(t^2-8t+9\).
+
+\smallskip
+\noindent\emph{Degree six, \(b=7\).}
+Here \(g_7(1)=1/2-2\sqrt2/5<0\) and
+\[
+ g_7(2)=\frac12+\frac2{\sqrt{53}}-\frac6{\sqrt{85}}
+ >\frac12+\frac14-\frac23>0 .
+\]
+Thus \(1<t_*<2\). Expanding \eqref{eq:even} gives
+\[
+ f_7(Y)=(3Y-125)(-5Y^3-607Y^2-55087Y+419627).
+\]
+The number \(125/3\) is not a rational square. Hence \(3(t-4)^2-125\)
+is irreducible and Theorem~\ref{thm:factor} makes the remaining sextic
+irreducible. Since \((t_*-4)^2<9\), it is the sextic that vanishes.
+
+\smallskip
+\noindent\emph{Degree one, \(b=20\).}
+At the axial site,
+\[
+ 2|S(-1)|=\frac2{\sqrt{401}}+\frac{18}{\sqrt{481}}
+ <\frac1{10}+\frac67<1 .
+\]
+The one-sided criterion gives \(X_P=(-1,0)\).
+
+This proves Theorem~\ref{thm:geometry} assuming Theorem~\ref{thm:factor}.
+In fact the integral similarity \((x,y)\mapsto(3x-4y,4x+3y)\) sends
+the four medians to \((3t_*,4t_*)\), so both coordinates can simultaneously
+have each of the four degrees.

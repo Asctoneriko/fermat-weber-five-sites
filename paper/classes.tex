@@ -1,0 +1,202 @@
+\section{Rational divisor classes of degree zero}\label{sec:classes}
+
+If \(\ZZ=Z_1+Z_2\) with both summands rational of degree four, then
+\(Z_1-H\) and \(Z_2-H\) have opposite classes. We compute the group in
+which these classes lie. The arithmetic input is as follows.
+
+\begin{lemma}\label{lem:points}
+Consider the elliptic curves
+\[
+\begin{array}{ll}
+ E:\ y^2=x(x-1)(x+15), & E_0:\ y^2=x(x^2-7x+16),\\
+ E_2:\ y^2=x(x-3)(x-8), & E_1:\ y^2=x(x^2+22x+25).
+\end{array}
+\]
+Each row admits a degree-two isogeny over \(\Q\) from left to right
+with kernel \(\{O,(0,0)\}\), where \(O\) denotes the point at infinity.
+Moreover,
+\begin{equation}\label{eq:points}
+ E_0(\Q)=\{O,(0,0),(4,\pm4)\},\qquad E_1(\Q)=\{O,(0,0)\}.
+\end{equation}
+\end{lemma}
+
+The proof is in Appendix~\ref{sec:descent}. The first row controls
+the divisor classes of \(\C\). The second will enter only when we
+test a product of sections in Section~\ref{sec:two}.
+
+\subsection{A double cover}
+Put \(A=(r+s)/2,\ B=(r-s)/2\). Since \(r^2-s^2=4w\), we have
+\(w=AB,\ s=A-B,\ r=A+B\), and
+\begin{equation}\label{eq:biquad}
+ (1+A^2)(1+B^2)=16,\qquad
+ Y=(1+A^2)B,\qquad Y^2=(15-A^2)(1+A^2).
+\end{equation}
+It follows that
+\[
+             \pi:\C\longrightarrow E,\qquad
+             (\xi,\eta)=(-A^2,AY)
+\]
+defines a nonconstant map to \(E\), here written with coordinates
+\((\xi,\eta)\). The function field formulas extend across all points
+because the source is smooth and the target projective
+\cite[Tag \taglink{0BXZ}]{Stacks}. From \(Y=\eta/A\) we get
+\(K(\C)=K(E)(A)\). This is a quadratic extension since \(A^2=-\xi\)
+and the involution
+\(\tau(w,s,r)=(w,-s,-r)\) fixes \(\xi,\eta\) while negating \(A\).
+
+The map is finite and flat, being a nonconstant morphism of smooth
+projective curves \cite[Tags \taglink{0CCK}, \taglink{0CCL}]{Stacks}.
+Thus \(\pi_*\OO_{\C}\) is locally free of rank two, and each geometric
+fiber has length two. The involution has no fixed point, since \(s,r\)
+never vanish together and both signs at infinity are reversed.
+Consequently every fiber over \(Q\in E(K)\) consists of two distinct
+points \(P,\tau P\), each of multiplicity one. Write \(T_0=(0,0)\) on
+\(E\). Pulling back \(\divi(\xi)=2(T_0)-2(O)\) and using
+\(\pi^*\xi=-A^2\), we may cancel two in the free divisor group to get
+\begin{equation}\label{eq:kernel}
+                  \pi^*((T_0)-(O))=\divi(A).
+\end{equation}
+
+\begin{lemma}\label{lem:pull}
+The \(\Gamma\)-equivariant homomorphism
+\[
+ \rho:E(K)\longrightarrow\Pic^0(\C_K),\qquad
+ Q\longmapsto [\pi^*((Q)-(O))]
+\]
+is surjective with kernel \(\{O,T_0\}\).
+\end{lemma}
+\begin{proof}
+We use the usual identification of \(E(K)\) with its degree-zero
+divisor class group via \(Q\mapsto[(Q)-(O)]\)
+\cite[I, Proposition~4.10]{Milne}. Pullback respects principal divisors,
+and both \(\pi\) and \(O\) are defined over \(\Q\).
+
+For surjectivity, take any divisor \(D\) of degree zero on \(\C_K\).
+A basis \(s_0,s_1\) of sections of
+\(\mathcal M=\OO(D+\pi^*(O))\) exists by Riemann--Roch. We seek one
+section vanishing on an entire fiber. The determinant
+\[
+ s_0\otimes\tau^*s_1-s_1\otimes\tau^*s_0
+ \ \in H^0(\C_K,\mathcal M\otimes\tau^*\mathcal M)
+\]
+vanishes somewhere, since the bundle has degree four and a nonzero
+section has a zero divisor of that degree. If the determinant vanishes
+identically, any point will do. At a zero \(P\), evaluation into
+\(\mathcal M|_P\oplus\mathcal M|_{\tau P}\) has a nontrivial kernel.
+A corresponding nonzero section has exactly the two zeros \(P,\tau P\),
+as \(\deg\mathcal M=2\). Its divisor of zeros is \(\pi^*(\pi(P))\),
+so \([D]=\rho(\pi(P))\).
+
+For the kernel, suppose \(\pi^*D'=\divi(f)\) for a degree-zero divisor
+\(D'\) on \(E_K\). The function \(\tau^*f/f\) is constant and its square
+is one. The two eigenspaces of \(\tau^*\) in \(K(\C)\) are \(K(E)\)
+and \(A K(E)\). Thus \(f=\pi^*g\) or \(f=A\pi^*g\).
+Pullback is injective on divisors because distinct fibers are disjoint
+and nonempty. Using \eqref{eq:kernel} gives \(D'\sim0\) or
+\(D'\sim(T_0)-(O)\). Both classes occur and are distinct.
+\end{proof}
+
+\subsection{Descent to rational divisors}
+Write
+\[
+ \D=\Div^0(\C_K)^\Gamma/
+       \{\divi(f): f\in\Q(\C)^\times\}.
+\]
+There is a natural injection \(\D\hookrightarrow\Pic^0(\C_K)^\Gamma\).
+Indeed, if a rational degree-zero divisor \(D\) becomes principal over
+\(K\), the line bundle \(\OO(D)\) acquires a nonzero section. Flat base
+change for \(H^0\) on the projective curve \cite[Tag \taglink{02KH}]{Stacks}
+gives \(L(D)\otimes_\Q K=H^0(\C_K,\OO(D)_K)\). Thus already over \(\Q\)
+there is a nonzero section, necessarily nowhere vanishing by degree.
+This proves the injection without assuming that every invariant class
+has a rational representative.
+
+Let \(\phi_0:E\to E_0\) be the isogeny of Lemma~\ref{lem:points}.
+On geometric points it is surjective and has the same kernel as \(\rho\).
+Hence \(\rho(Q)\mapsto\phi_0(Q)\) is a \(\Gamma\)-equivariant isomorphism
+from \(\Pic^0(\C_K)\) to \(E_0(K)\). Taking invariants \emph{after}
+this identification gives
+\begin{equation}\label{eq:bound}
+             \D\hookrightarrow\Pic^0(\C_K)^\Gamma
+                   \simeq E_0(\Q),\qquad \#\D\le4 .
+\end{equation}
+In particular we have used no rational base point on \(\C\) and no
+surjectivity assertion for \(\rho\) on invariant elements.
+
+\subsection{A generator and the class of order two}
+Let \(D_A,D_B\) be the pole divisors of \(A,B\), and let \(D_\pm\)
+be the reduced fibers at \(w=\pm3\), respectively. At infinity, equal
+signs give \(A\) a simple pole and make \(B=w/A\) a unit. For opposite
+signs the roles reverse. Thus all four divisors are rational of degree
+two. The ramification above \(\pm3\) and \eqref{eq:biquad} give
+\begin{equation}\label{eq:divisors}
+\begin{aligned}
+ H&=D_A+D_B,\qquad \divi(3\mp w)=2D_\pm-H,\\
+ \divi(1+A^2)&=2D_B-2D_A .
+\end{aligned}
+\end{equation}
+
+For the last equality, \(1+A^2\) has poles of order two along \(D_A\),
+and \((1+A^2)(1+B^2)=16\) gives zeros of order two along \(D_B\).
+These already account for the full zero divisor.
+
+If \(D_A\sim D_B\), multiplication by a rational function would identify
+the pencils with bases \((1,A)\) and \((1,B)\). Taking ratios would
+make \(B\) a fractional linear function of \(A\). Yet
+\(B^2=(15-A^2)/(1+A^2)\) has simple zeros and poles as a function of
+\(A\), so it is not a square in \(K(A)\). Hence \(D_A\not\sim D_B\).
+Put \(P=[D_A-D_+]\) in \(\D\). By \eqref{eq:divisors},
+\[
+ 2P=[D_A-D_B]\ne0,\qquad 4P=0,\qquad [D_B-D_+]=-P.
+\]
+Consequently \eqref{eq:bound} is sharp and \(\D=\langle P\rangle\)
+is cyclic of order four.
+
+Define
+\begin{equation}\label{eq:CD}
+              C=\frac{s}{3-w},\qquad D=\frac{r}{3+w}.
+\end{equation}
+Their pole divisors are \(D_+,D_-\), respectively. For example at
+\(D_+\) the numerator \(s\) has order one and \(3-w\) has order two,
+while \(C\) is a unit at infinity. No nonzero member of
+\(L(D_+)=\langle1,C\rangle\) vanishes at both points of \(D_-\), since
+there \(C=\pm1/\sqrt3\). Thus \(D_-\not\sim D_+\), and
+\(2D_-\sim 2D_+\) gives \([D_--D_+]=2P\).
+
+\subsection{Complementary classes and their sections}
+Suppose \(\ZZ=Z_1+Z_2\) as at the start of this section. Since
+\(\ZZ\sim 2H\), the two classes \([Z_i-H]\) sum to zero.
+The table gives all unordered pairs, with \(L_i\sim Z_i\).
+\begin{equation}\label{eq:pairs}
+\begin{array}{@{}cccc@{}}
+\toprule
+ ([Z_1-H],[Z_2-H]) & L_1 & L_2 & \text{product}\\
+\midrule
+ (0,0)&H&H&T\\
+ (2P,2P)&D_++D_-&D_++D_-&T/((3-w)(3+w))\\
+ (P,-P)&D_A+D_+&D_B+D_+&T/(3-w)\\
+\bottomrule
+\end{array}
+\end{equation}
+Indeed, take \(f_i\in\Q(\C)^\times\) with \(\divi(f_i)=Z_i-L_i\).
+Then \(f_i\in L(L_i)\). By \eqref{eq:zero} and \eqref{eq:divisors}
+the function in the last column has divisor \(\ZZ-L_1-L_2\). It is
+therefore \(f_1f_2\) up to a nonzero rational constant, which we absorb
+in \(f_1\). The two summands may share points.
+
+The required bases are
+\begin{equation}\label{eq:bases}
+\begin{aligned}
+ L(H)&=\langle1,w,s,r\rangle,&
+ L(D_++D_-)&=\langle1,C,D,CD\rangle,\\
+ L(D_A+D_+)&=\langle1,A,C,AC\rangle,&
+ L(D_B+D_+)&=\langle1,B,C,BC\rangle.
+\end{aligned}
+\end{equation}
+Each space has dimension four. The first basis follows from independence
+over \(\Q(w)\) of \(1,s,r,sr\) and nonconstancy of \(w\).
+For the other three, if \(1,x,y,xy\) are dependent for two nonconstant
+functions, then solving the relation for \(y\) makes it a fractional
+linear function of \(x\). Their poles would be linearly equivalent,
+contrary to the class differences just computed. The pole bounds
+give membership in each space.

@@ -1,0 +1,102 @@
+name: Verify mirror-symmetric five-site theorem
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  companion:
+    name: Paper links and arithmetic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the event revision
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          persist-credentials: false
+      - name: Check the distribution and run both arithmetic programs
+        run: |
+          set -euo pipefail
+          python3 -B scripts/check_repository.py
+          python3 -B computations/verify_mirror_theorem.py --full
+          python3 -B computations/independent_mirror_check.py
+  review:
+    name: Lean 4.37.1 / ${{ matrix.stage }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [build, check, negative, comparator]
+    env:
+      LEAN_NUM_THREADS: "2"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out the exact event revision
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the freeze and test the report parser
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          test "$(uname -m)" = x86_64
+          sha256sum -c SHA256SUMS
+          python3 -B scripts/verify_snapshot.py
+          python3 -B scripts/test_verify.py
+          python3 -B scripts/verify.py --stage static --out "$RUNNER_TEMP/preflight"
+      - name: Prepare the pinned toolchain and sandbox executable
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 --proto '=https' --proto-redir '=https' \
+            https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst -o lean.tar.zst
+          echo "dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  lean.tar.zst" | sha256sum -c -
+          mkdir lean-prefix
+          tar --zstd -xf lean.tar.zst -C lean-prefix --strip-components=1
+          echo "$RUNNER_TEMP/lean-prefix/bin" >> "$GITHUB_PATH"
+          if ! command -v bwrap >/dev/null; then
+            curl -fsSL --retry 4 --proto '=https' --proto-redir '=https' \
+              https://archive.ubuntu.com/ubuntu/pool/main/b/bubblewrap/bubblewrap_0.9.0-1ubuntu0.3_amd64.deb -o bwrap.deb
+            echo "2461f1beee9cb04c8942739fe1a2b37e7b7c2a3d518f0779dc75f9245baa3094  bwrap.deb" | sha256sum -c -
+            dpkg-deb --extract bwrap.deb bwrap-local
+            echo "$RUNNER_TEMP/bwrap-local/usr/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Run the required stage in disposable source trees
+        env:
+          STAGE: ${{ matrix.stage }}
+        run: |
+          set -euo pipefail
+          python3 -B scripts/verify.py --stage "$STAGE" --out "$RUNNER_TEMP/review" --work-parent "$RUNNER_TEMP"
+      - name: Summarize the local record
+        if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/review/run.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          data = json.loads(Path(sys.argv[1]).read_text())
+          print(data["stage"], data["status"], data["snapshot_sha256"])
+          for command in data["commands"]:
+              print(command["label"], "exit", command.get("exit"))
+          for label, value in data["results"].items():
+              if isinstance(value, dict) and "kernel_reports" in value:
+                  print(label, value["kernel_reports"], value["expected_mismatch"])
+          if data["stage"] != "${{ matrix.stage }}" or not set(data["required_results"]) <= data["results"].keys():
+              sys.exit(1)
+          if data["errors"] or data["scope"] != "full" or data["status"] != "requested stage or subset only":
+              sys.exit(1)
+          PY
+  accepted:
+    name: All required stages
+    runs-on: ubuntu-24.04
+    needs: [companion, review]
+    if: ${{ always() }}
+    steps:
+      - name: Reject failed, cancelled or skipped stages
+        env:
+          REVIEW_RESULT: ${{ needs.review.result }}
+          COMPANION_RESULT: ${{ needs.companion.result }}
+        run: test "$REVIEW_RESULT" = success && test "$COMPANION_RESULT" = success

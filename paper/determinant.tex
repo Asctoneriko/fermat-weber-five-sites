@@ -1,0 +1,182 @@
+\section{A determinant modulo 32}\label{sec:det}
+
+In this section only, drop the primes from \(b',c'\) in \eqref{eq:matrix}.
+Thus \(a,b,c,d\) are arbitrary coefficients, unrelated to the site heights.
+Write \(R_1,\ldots,R_5\) for the rows of \(M(v)\), and give determinants
+by rows.
+
+\begin{lemma}\label{lem:det}
+The polynomial
+\begin{equation}\label{eq:det}
+ H_*=\det\left(\frac{R_1+3R_2-5R_3}{8},\
+ R_2+R_3,\ R_3+R_4,\ \frac{R_4+R_5}{4}\right)
+\end{equation}
+is a homogeneous quartic with integer coefficients. If \(a,b,c,d\) are
+integers with at least one odd entry, then \(32\nmid H_*\).
+\end{lemma}
+
+\begin{proof}
+The row combinations separate two contributions. One is easy to
+expand, while the other has strong divisibility properties visible
+from the ranks of small matrices modulo two. Put
+\[
+\begin{aligned}
+ U&=(a,-5b,0,0),& V&=(0,0,c,3d),& W&=(b,a,d,c),\\
+ A&=V-U,& B&=W,& C&=R_2,\\
+ D&=R_4-W,& Z&=R_2-R_4.
+\end{aligned}
+\]
+The identities \(R_1=3U+5V,\ R_2+R_3=V-U,\ R_4+R_5=4W\)
+show that the rows in \eqref{eq:det} are \(U+C,A,A-Z,B\), integral
+and linear. Since \(Z=C-D-B\), multilinearity gives
+\begin{equation}\label{eq:split}
+\begin{aligned}
+ H_*&=\det(U+C,A,B,Z)=L+H_0,\\
+ L&=\det(U,V,W,Z),\qquad H_0=\det(C,A,D,B).
+\end{aligned}
+\end{equation}
+Let \(X=a^2+5b^2,\ Y=c^2-3d^2\).
+The signed cofactors of the last row in \(L\) are
+\(5bY,aY,3dX,-cX\), so
+\begin{equation}\label{eq:L}
+\begin{aligned}
+ L&=PY+QX,\\
+ P&=5bZ_1+aZ_2=-(a-b)^2-14b^2-2ad-(5b+a)(c-d),\\
+ Q&=3dZ_3-cZ_4=-(c-d)^2-14d^2+(a+b)(c-d)+(4b-2a)d .
+\end{aligned}
+\end{equation}
+For the second contribution, \(H_0=-\det K_0\), where \(K_0\) has rows
+\(A,B,C,D\), explicitly
+\begin{equation}\label{eq:K}
+ K_0=
+ \begin{pmatrix}
+ -a&5b&c&3d\\
+ b&a&d&c\\
+ d&2b-c&b&-a-2d\\
+ 2b+c&d&a+4d&b-2c
+ \end{pmatrix}
+ \equiv
+ \begin{pmatrix}
+ a&b&c&d\\ b&a&d&c\\ d&c&b&a\\ c&d&a&b
+ \end{pmatrix}\pmod2 .
+\end{equation}
+A \(4\times4\) integer matrix of rank at most \(r\) modulo two
+has determinant divisible by \(2^{4-r}\). Indeed, row swaps and row
+additions implementing elimination modulo two leave at least \(4-r\)
+even rows over \(\Z\). We use this observation also after dividing
+even rows by two.
+
+Write \(\alpha=a+b,\ \beta=c+d\). If their sum is even they have the
+same parity. When both are even, the pairs \((a,b)\) and \((c,d)\)
+are each of like parity, and at least one pair is odd. This gives
+the following four cases.
+
+\smallskip
+\noindent\emph{Case 1. The total sum is odd.}
+By \eqref{eq:K}, \(K_0K_0^{\mathsf T}\equiv(\alpha+\beta)I_4\pmod2\),
+so \(H_0\) is odd. Modulo two we have
+\[
+ X\equiv\alpha,\quad Y\equiv\beta,\quad
+ P\equiv\alpha(1+\beta),\quad Q\equiv\beta(1+\alpha).
+\]
+Thus \(L\equiv\alpha\beta(\alpha+\beta)\equiv0\pmod2\), and \(H_*\)
+is odd.
+
+\smallskip
+\noindent\emph{Case 2. Both sums are even and \(a,c\) have opposite parity.}
+We have \(a\equiv b\) and \(c\equiv d\) modulo two. Take rows
+\(A,C,(A+B)/2,(C+D)/2\), extracting a factor of four up to sign.
+For columns take columns one and three followed by the sums of columns
+one and two, and of columns three and four. Modulo two the upper right
+block is zero. The diagonal blocks are
+\[
+ \begin{pmatrix}a&c\\d&b\end{pmatrix},\qquad
+ \begin{pmatrix}3b&c+2d\\2b+d&b-c+d\end{pmatrix}.
+\]
+Both determinants reduce to \(a+c=1\) in \(\mathbb F_2\), so
+\(H_0\equiv4\pmod8\). If \(a,b\) are odd, \eqref{eq:L} gives
+\(4\mid Y,Q\) and \(2\mid X,P\). If \(c,d\) are odd, it gives
+\(4\mid X,P\) and \(2\mid Y,Q\). In either case \(8\mid L\), so
+\(H_*\equiv4\pmod8\).
+
+\smallskip
+\noindent\emph{Case 3. Both sums are odd.}
+We first show \(8\mid H_0\). All row comparisons here are modulo two.
+If \(a\equiv c,\ b\equiv d\), then \(D\equiv A,\ C\equiv B\).
+Keep \(A,B\) and use \((D-A)/2,(C-B)/2\) for the other rows.
+The first two span the plane \(\{(u,v,u,v)\}\). In \((C-B)/2\), the
+sums of entries one and three, and two and four, are \(0\) and
+\(b-c-a-d\), both even. Thus this row lies in the same plane.
+
+If \(a\equiv d,\ b\equiv c\), then \(C\equiv A,\ D\equiv B\).
+Use \(A,B,(C-A)/2,(D-B)/2\). The first two now span
+\(\{(u,v,v,u)\}\). In \((C-A)/2\) the sums of entries one and four,
+and two and three, are \(-2d\) and \(-b-c\), both even.
+In both subcases the matrix is still singular modulo two after
+extraction of a factor of four. This proves the required divisibility.
+
+Now \(X\equiv Y\equiv1\pmod4\) and \(P,Q\) are even.
+Both \(a-b,c-d\) are odd, so \eqref{eq:L} gives
+\[
+ H_*\equiv L\equiv P+Q
+ \equiv-2+2(b^2+d^2)-4(ad+bc)\pmod8 .
+\]
+Let \(\epsilon,\delta\in\{0,1\}\) be the residues of \(b,d\) modulo two.
+Then \(b^2+d^2\equiv\epsilon+\delta\pmod4\) and
+\(ad+bc\equiv\epsilon+\delta\pmod2\). Hence
+\(H_*\equiv-2(1+\epsilon+\delta)\not\equiv0\pmod8\).
+
+\smallskip
+\noindent\emph{Case 4. All four entries are odd.}
+Write \(v=(1,1,1,1)+2(x,y,z,t)\). Subtract \(A\) from each of the
+last three rows of \(K_0\) and divide each difference by two. After
+extracting this factor of eight the matrix reduces modulo two to
+\begin{equation}\label{eq:halved}
+ \begin{pmatrix}
+ 1&1&1&1\\
+ 1+x+y&x+y&z+t&1+z+t\\
+ 1+x+t&y+z&y+z&1+x+t\\
+ x+z&y+t&x+z&y+t
+ \end{pmatrix}.
+\end{equation}
+If \(x+y+z+t\) is even the rows all lie in \(\{(u,v,v,u)\}\), and
+if it is odd they all lie in \(\{(u,v,u,v)\}\). The rank is at most
+two in either case. This supplies a further factor of four, so
+\(32\mid H_0\).
+
+Set \(p=(a-b)/2,\ q=(c-d)/2\). In \eqref{eq:L}, both \(P,Q\) are
+divisible by four. Indeed the terms \(-14b^2-2ad\) and
+\(-14d^2+(4b-2a)d\) are multiples of four, and the remaining terms
+have this property individually. Odd squares are one modulo eight,
+so \(X\equiv6,\ Y\equiv-2\pmod8\). Therefore
+\[
+ \frac{H_*}{8}\equiv\frac{-P+3Q}{4}\pmod4 .
+\]
+Expanding the latter expression gives
+\[
+ p^2-3q^2+\frac{7b^2-21d^2}{2}
+             +(3b-a)d+(2b+a)(c-d).
+\]
+The last three terms reduce modulo four to \(1,2-2p,2q\),
+respectively. Since \(2n\equiv2n^2\pmod4\), we get
+\begin{equation}\label{eq:odd}
+                 H_*/8\equiv3-p^2-q^2\pmod4 .
+\end{equation}
+Two squares cannot sum to three modulo four. This proves
+\(32\nmid H_*\) in the last case and completes the proof.
+\end{proof}
+
+The bound is sharp, since \(H_*(1,1,1,-1)=-48\).
+
+\begin{proof}[Proof of Proposition~\ref{prop:four} and Theorem~\ref{thm:factor}]
+Clear denominators in any nonzero \(v\in\Q^4\) and divide by the gcd of
+the resulting entries. This gives an integral vector with an odd entry.
+By homogeneity and Lemma~\ref{lem:det}, \(H_*(v)\ne0\).
+All four rows in \eqref{eq:det} lie in the rational row space of
+\(M(v)\), so \(\rank M(v)=4\). This contradicts the nonzero kernel
+vector required in Section~\ref{sec:four}. The other two rows of
+\eqref{eq:pairs} were excluded in Sections~\ref{sec:zero} and
+\ref{sec:two}. The partition argument after Proposition~\ref{prop:four}
+now proves the factorization and squarefreeness, completing also the
+proof of Theorem~\ref{thm:geometry}.
+\end{proof}

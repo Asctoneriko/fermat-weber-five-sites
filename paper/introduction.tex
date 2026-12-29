@@ -1,0 +1,112 @@
+\section{The degree problem}\label{sec:intro}
+
+Consider the pentagon with vertices
+\begin{equation}\label{eq:pent}
+ (-1,0),\quad (0,-b),\quad (8,-b),\quad (8,b),\quad (0,b).
+\end{equation}
+For every positive integer \(b\) it is strictly convex, and its geometric
+median lies on the horizontal axis. As \(b\) runs through \(1,3,7,20\),
+the degree of the median's abscissa takes the values \(8,2,6,1\), in
+that order. At the two middle heights the same factor degrees occur,
+yet the minimum selects different factors. Can degree four occur for
+any five rational sites with a reflection symmetry?
+
+For a finite set \(P\subset\Q^2\), write
+\[
+ L_P(X)=\sum_{p\in P}\|X-p\|_2,\qquad X\in\R^2.
+\]
+When the minimizer is unique, denote this Fermat--Weber point by
+\(X_P=(x_P,y_P)\) and put \(e(P)=[\Q(x_P,y_P):\Q]\).
+
+\begin{theorem}\label{thm:geometry}
+Let \(\mathcal P\) consist of all five-element subsets of \(\Q^2\)
+that are not contained in a line and are invariant under reflection
+in some real affine line. For each \(P\in\mathcal P\) the minimizer
+exists and is unique, its coordinates are algebraic, and
+\[
+                   \{e(P):P\in\mathcal P\}=\{1,2,6,8\}.
+\]
+Each coordinate is rational or generates the full coordinate field.
+In particular neither coordinate has degree four. Each of the four
+field degrees occurs for a strictly convex pentagon with integer vertices.
+\end{theorem}
+
+The minimum may occur at a site. Collinear triples, interior sites and
+multiple axes are allowed. When the reflection exchanges two pairs of
+sites, suitable rational coordinates give the axial objective
+\begin{equation}\label{eq:loss}
+ |t-z|+2\sqrt{t^2+b^2}+2\sqrt{(t-k)^2+c^2}.
+\end{equation}
+The axial site \(z\) affects root selection but drops out of the octic
+\begin{equation}\label{eq:octic}
+\begin{aligned}
+ q&=t^2+b^2,\qquad R=(t-k)^2+c^2,\\
+ U&=4t^2R,\qquad V=4(t-k)^2q,\qquad W=qR,\\
+ F&=(U+V-W)^2-4UV.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:factor}
+Let \(k\in\Q\) and \(b,c\in\Q_{>0}\), with \((k,b-c)\ne(0,0)\).
+Then \(F\) has leading term \(-15t^8\) and is squarefree.
+Up to a nonzero constant, it is either irreducible over \(\Q\) or the
+product of an irreducible quadratic and an irreducible sextic over \(\Q\).
+\end{theorem}
+
+In particular \(k=0\) and \(b=c\) are each permitted separately.
+The conclusion concerns all complex roots, including those introduced
+by squaring. Both factorizations occur even with \(b=c\).
+
+\subsection{Relation to earlier work}
+Nie, Parrilo and Sturmfels \cite[\S5]{NPS} ask which algebraic degrees
+the Fermat--Weber point can have as the configuration of the foci varies.
+Their degree formula for the algebraic \(k\)-ellipse concerns a level
+curve of the distance sum. The present question concerns the coordinates
+of the point where that sum is least.
+Sayyary Namin \cite[Ch.~5, Conjecture~5.1 and Proposition~5.3.1]{Namin}
+studies the coordinate degree for general sites. Her planar proposition
+covers \(5\le n\le10\), with some steps based on computations in that range.
+Its value at \(n=5\) is \(48\). Specializing the sites to a symmetric
+configuration can change the degree and can make one coordinate constant.
+We therefore keep track of the joint field as well as the two coordinates.
+
+An octic already occurs in Bajaj's work on solvability by radicals
+\cite[p.~101]{Bajaj86}. In the notation of \eqref{eq:loss}, his symmetric
+five-site example has \((k,b,c)=(3,3,1)\), with the vertical axis used
+as the parameter line. The polynomial in \cite[\S3, Fig.~4 and Table~1]{Bajaj88}
+is \(-F\), and the Galois group in this example is \(S_8\).
+Bajaj also identifies the reduction to a weighted three-site problem on
+a line \cite[p.~188, following Theorem~14]{Bajaj88}. The weights in
+\eqref{eq:loss} are \(1,2,2\), with the site of weight one on the line.
+
+Another example appears in Problem~5 of Sturmfels's Tokyo short course
+\cite{Tokyo} and its solution \cite[pp.~4--5]{Kobe}. The five sites
+\((0,0),(0,1),(1,0),(1,2),(2,1)\) have axis \(y=x\). For a point
+\((x,x)\), division of the objective by \(\sqrt 2\) and the substitution
+\(t=x-\tfrac12\) give \((k,b,c,z)=(1,\tfrac12,\tfrac12,-\tfrac12)\).
+The octic displayed in the solution is \(-16F(x-\tfrac12)\).
+
+Bajaj's example alone implies irreducibility over \(\Q(k,b,c)\).
+Indeed, a monic factorization of \(-F/15\) over this field would, by
+Gauss's lemma, have coefficients in \(\Q[k,b,c]\) and retain its degrees
+at \((3,3,1)\). The question here is which factorizations survive
+\emph{arbitrary} admissible rational specialization, and which factors
+can contain the minimizer.
+
+\subsection{Proof outline}
+Section~\ref{sec:median} deduces Theorem~\ref{thm:geometry} from
+Theorem~\ref{thm:factor}, including the four examples.
+The two horizontal components of the unit direction vectors have
+fixed signed sum. The unit-circle equations therefore define a single
+curve \(\C\) of genus one. Only the section cutting out the eight roots
+depends on \(k,b,c\).
+
+Every rational divisor on \(\C\) has even degree. We must exclude a
+rational subdivisor of degree four, possibly two copies of one quadratic
+point. Sections~\ref{sec:curve}--\ref{sec:products} reduce this to three
+products of sections by computing the rational divisor classes of degree
+zero. A valuation and an elliptic curve calculation exclude the first two.
+The last, from opposite classes of order four, would force a four-column
+matrix to have rank at most three. Section~\ref{sec:det} proves full rank
+over \(\Q\) using a determinant modulo \(32\).
+Appendix~\ref{sec:descent} supplies the rational point computations.

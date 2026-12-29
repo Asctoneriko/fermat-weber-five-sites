@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+type: software
+title: "Algebraic Degrees of the Fermat–Weber Point for Five Reflection-Symmetric Rational Sites — Lean 4 and arithmetic checks"
+message: "Please cite the accompanying manuscript. Kai Tang and Mingyang Li contributed equally and share first authorship."
+authors:
+  - family-names: Tang
+    given-names: Kai
+  - family-names: Li
+    given-names: Mingyang
+preferred-citation:
+  type: unpublished
+  title: "Algebraic Degrees of the Fermat–Weber Point for Five Reflection-Symmetric Rational Sites"
+  authors:
+    - family-names: Tang
+      given-names: Kai
+    - family-names: Li
+      given-names: Mingyang
+  year: 2026
+  notes: "Manuscript. Both authors contributed equally and share first authorship."
+keywords:
+  - Fermat-Weber point
+  - geometric median
+  - algebraic degree
+  - Lean 4
+  - polynomial factorization

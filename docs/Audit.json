@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-29",
+  "submitted_manifest_sha256": "36398c8404b6d963f7e95925b1910e7f3d956331a237c5855c08c893dbdead1f",
+  "targets": [
+    "FW.unique",
+    "FW.on_axis",
+    "FW.algebraic",
+    "FW.bound",
+    "FW.no_four",
+    "FW.example1",
+    "FW.example2",
+    "FW.example6",
+    "FW.example8",
+    "FW.lower",
+    "FW.classification",
+    "FW.octic",
+    "FW.factorization",
+    "FW.squarefree",
+    "FW.focal",
+    "FW.nonfocal",
+    "FW.eliminate"
+  ],
+  "helper_count": 105,
+  "ordinary": {
+    "Windows": {
+      "types_checked": 17,
+      "axiom_checks": 122,
+      "axioms_sha256": "4e4a251b4826d6a5a1b8fc3f31a0d9c31ef1732283a8151bd368738c6fe8d073",
+      "finished": "2026-12-29T08:34:53.390528+00:00"
+    },
+    "Linux": {
+      "types_checked": 17,
+      "axiom_checks": 122,
+      "axioms_sha256": "4e4a251b4826d6a5a1b8fc3f31a0d9c31ef1732283a8151bd368738c6fe8d073",
+      "finished": "2026-12-29T08:40:14.627081+00:00"
+    }
+  },
+  "sandbox": {
+    "check": {
+      "status": "pending"
+    },
+    "comparator": {
+      "status": "accepted",
+      "sandboxed": true,
+      "exit": 0,
+      "finished": "2026-12-29T09:15:33.423477+00:00",
+      "report_sha256": "ab3ac737c12732053daaf886db3cea370902eaf523934155e6e8771eaa9e8b5c",
+      "steps_passed": [
+        "resolve_dependencies",
+        "build_challenge",
+        "export_challenge",
+        "build_solution",
+        "export_solution",
+        "compare_statements",
+        "check_axioms"
+      ],
+      "kernel_reports": {
+        "nanoda": "success",
+        "lean4lean": "success",
+        "con-ron": "success",
+        "con-leche": "success",
+        "Lean paranoid": "success",
+        "Lean default": "success"
+      },
+      "expected_mismatch": null
+    },
+    "negative": {
+      "status": "pending"
+    },
+    "baseline": {
+      "status": "pending"
+    }
+  }
+}

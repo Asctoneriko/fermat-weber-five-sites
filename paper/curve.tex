@@ -1,0 +1,156 @@
+\clearpage
+\section{The eight roots on a fixed curve}\label{sec:curve}
+
+From now on the parameters satisfy Theorem~\ref{thm:factor}. To see
+where the curve comes from, let \(\sigma=\sgn(t_*-z)\) in the nonfocal
+case and put \(u=-\sigma p_1,\ v=-\sigma p_2\) at \(t=t_*\).
+Since \(u+v=1/2\), we can write \(4u=1+w,\ 4v=1-w\).
+The other two components \(s=-4\sigma b/\sqrt q\) and
+\(r=-4\sigma c/\sqrt R\) then satisfy
+\begin{equation}\label{eq:curve}
+ \C:\qquad s^2=(3-w)(5+w),\qquad r^2=(3+w)(5-w).
+\end{equation}
+We use \(\C\) for the projective closure in \(\PP^3\).
+The identities
+\begin{equation}\label{eq:ratios}
+ t=\frac{b(1+w)}s,\qquad t-k=\frac{c(1-w)}r
+\end{equation}
+give the equation cutting out the roots on \(\C\),
+\begin{equation}\label{eq:section}
+ T=-ksr+b(1+w)r-c(1-w)s=0.
+\end{equation}
+We first locate its zeros, then prove that this construction captures
+the entire polynomial without any choice of signs.
+
+\subsection{The boundary and the genus}
+Let \(K=\overline{\Q}\) and \(\Gamma=\Gal(K/\Q)\).
+The two quadratics in \eqref{eq:curve} have disjoint sets of simple
+zeros, namely \(\{3,-5\}\) and \(\{-3,5\}\). Their square classes in
+\(K(w)\) are independent. The affine coordinate ring over \(K\) is free
+over \(K[w]\) on \(1,s,r,sr\), so it embeds in its generic fiber, a field
+of degree four over \(K(w)\). This proves geometric integrality on the
+affine chart. Where \(sr\ne0\) the Jacobian in \(s,r\) is invertible.
+At a zero of \(s\) or \(r\), the other is nonzero and the corresponding
+quadratic has a simple root. The vanishing coordinate is a local
+parameter there, and \(w-w_0\) has order two at a point above \(w_0\).
+
+With homogenizing coordinate \(h\), the only points at infinity are
+\[
+ [w:s:r:h]=[1:\epsilon i:\eta i:0],\qquad \epsilon,\eta\in\{1,-1\}.
+\]
+On the chart \(w=1\) the two derivatives in \(s,r\) again give an
+invertible minor. Thus \(h/w\) is a local parameter, these four points
+lie in the closure of the affine chart, and the affine function \(w\)
+has a simple pole at each. In particular \(\C\) is smooth. The map to
+\(\PP^1_w\) has degree four and ramifies only over the four simple
+zeros above, with two points of index two over each. In characteristic
+zero the Riemann--Hurwitz formula \cite[Tags \taglink{0C1D}, \taglink{0C1F}]{Stacks}
+gives \(2g-2=-8+8=0\).
+
+Let \(H\) be the sum of the four points at infinity. At the point indexed
+by \((\epsilon,\eta)\), the value of \(T/w^2\) is
+\(k\epsilon\eta+i(b\eta+c\epsilon)\). Vanishing would require both
+\(k=0\) and \(b=c\). Also \(T\) is nonzero at \(s=0\) and at \(r=0\)
+by \eqref{eq:curve} and \eqref{eq:section}. Thus
+\begin{equation}\label{eq:zero}
+                 \ZZ=\divi(T)+2H
+\end{equation}
+is an effective divisor of degree eight supported on the affine open
+\(sr\ne0\). It is rational, meaning that its multiplicities are constant
+on \(\Gamma\)-orbits. Each orbit is the set of geometric points of one
+closed point over \(\Q\), of degree the size of the orbit.
+
+\begin{lemma}\label{lem:scheme}
+The zero scheme defined by \(\ZZ\) is isomorphic over \(\Q\) to
+\(\Spec(\Q[t]/(F))\). Corresponding closed points have the same residue
+fields and multiplicities.
+\end{lemma}
+\begin{proof}
+The roots \(\pm ib\) of \(q\) are distinct from \(k\pm ic\), the roots
+of \(R\). At a zero of \(q\) or \(R\), \(F\) is respectively \(U^2\)
+or \(V^2\), both nonzero in the indicated cases. We also have
+\[
+ F(0)=b^4(3k^2-c^2)^2,\qquad F(k)=c^4(3k^2-b^2)^2.
+\]
+Neither value vanishes since \(b,c\) are positive rationals and \(\sqrt3\notin\Q\).
+Thus \(t,t-k,q,R\) are units in \(B_F=\Q[t]/(F)\).
+
+To recover signed components from their squares, put
+\[
+ A_0=t^2/q,\qquad B_0=(t-k)^2/R,\qquad
+ u=A_0-B_0+\tfrac14,\qquad v=\tfrac12-u.
+\]
+Indeed \(u-v=2(A_0-B_0)\) is forced by \(u+v=1/2\) if their squares
+are \(A_0,B_0\). The identity
+\begin{equation}\label{eq:recover}
+ u^2-A_0=v^2-B_0=\frac{F}{16q^2R^2}
+\end{equation}
+makes this valid even in \(B_F\) before we know reducedness. Set
+\[
+        w=4u-1,\qquad s=b(1+w)/t,\qquad r=c(1-w)/(t-k).
+\]
+Then \(s^2=16b^2/q,\ r^2=16c^2/R\), so both are units.
+Equations \eqref{eq:curve} and \eqref{eq:section} hold. We have a map
+to \(B_F\) from the coordinate ring of \(\ZZ\), the quotient of
+\(\Q[w,s,r,1/(sr)]\) by those three equations.
+
+Conversely define \(t\) in this quotient by the first ratio in
+\eqref{eq:ratios}. The second follows from \(T=0\). Now
+\[
+ q=16b^2/s^2,\quad R=16c^2/r^2,\quad
+ A_0=(1+w)^2/16,\quad B_0=(1-w)^2/16.
+\]
+Thus \(A_0-B_0=w/4\), and \eqref{eq:recover} gives \(F=0\).
+Only now do we need to invert \(t,t-k\) here, which is legitimate by
+coprimality with \(F\). The two maps are inverse on all generators.
+
+For corresponding geometric points the formulas identify the images of
+the residue fields in \(K\) as
+\(\Q(t_0)=\Q(w_0,s_0,r_0)\). The local rings of the finite schemes are
+also isomorphic. On the smooth curve the length of the local quotient
+by \(T\) is its order of vanishing, since the local ring of the curve is
+a discrete valuation ring. On the polynomial side the length is the
+exponent of the corresponding irreducible factor.
+\end{proof}
+
+\subsection{Why degree four is decisive}
+For a rational divisor \(D\) write
+\[
+ L(D)=\{f\in\Q(\C)^\times:\divi(f)+D\ge0\}\cup\{0\}.
+\]
+On this smooth projective genus-one curve, Riemann--Roch and duality
+\cite[Tag \taglink{0BS6}]{Stacks} give \(\dim L(D)=\deg D\) for
+\(\deg D>0\), as the dual term has negative degree. We use this over
+both \(\Q\) and \(K\).
+
+\begin{lemma}\label{lem:even}
+Every rational divisor on \(\C\) has even degree.
+\end{lemma}
+\begin{proof}
+None of the points at infinity is rational. An affine rational point
+would give two rational points
+\[
+ ((1+w)/4,s/4),\qquad ((1-w)/4,r/4)
+\]
+on the unit circle. For a primitive triple \(m^2+n^2=d^2\), reduction
+modulo four forces \(d\) odd. Thus the two first coordinates have odd
+denominators, although their sum is \(1/2\).
+
+The two points \(s=0,\ r=\pm2\sqrt3\) above \(w=3\) form a rational
+divisor \(D_+\) of degree two. Subtracting an integral multiple of \(D_+\)
+from an odd-degree divisor would give a rational divisor of degree one.
+Riemann--Roch over \(\Q\) would then give an effective rational
+representative of degree one, hence a rational point.
+\end{proof}
+
+\begin{prop}\label{prop:four}
+There is no rational effective divisor \(Z_1\le\ZZ\) of degree four.
+\end{prop}
+
+We prove this in the next three sections. To see why it suffices,
+list the degrees of the closed points of \(\ZZ\), with repetitions.
+All parts are even by Lemma~\ref{lem:even}. A part of size four or
+two parts of size two would give \(Z_1\), even if the latter parts came
+from a single repeated point. The only remaining partitions are \(8\)
+and \(2+6\), both without repetition. By Lemma~\ref{lem:scheme} these
+give precisely the two squarefree factorizations of Theorem~\ref{thm:factor}.

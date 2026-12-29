@@ -1,0 +1,143 @@
+\section{Three possible products of sections}\label{sec:products}
+
+We test the rows of \eqref{eq:pairs} in order. All coefficients in
+these products are rational.
+
+\subsection{The trivial pair}\label{sec:zero}
+Suppose \(T=(I+ms+nr)(J+Ms+Nr)\) for polynomials \(I,J\) of
+degree at most one in \(w\). Comparing coefficients in the basis
+\(1,s,r,sr\) over \(\Q(w)\) gives
+\begin{equation}\label{eq:trivial}
+\begin{aligned}
+ IJ+mM(15-2w-w^2)+nN(15+2w-w^2)&=0,\\
+ mJ+MI&=-c(1-w),\\
+ nJ+NI&=b(1+w),\\
+ mN+nM&=-k.
+\end{aligned}
+\end{equation}
+The right sides of the middle equations are independent, so \(I,J\)
+are independent. If \(m=0\), then \(I(1)=0\) and the first equation
+gives \(16nN=0\) at \(w=1\), forcing \(IJ=0\) identically.
+Similarly \(n=0\) gives \(16mM=0\) at \(-1\). Exchanging factors shows
+that all four coefficients \(m,n,M,N\) are nonzero.
+
+Write \(\mu=M/m,\ \nu=N/n\). Substitution of \(J(1)=-\mu I(1)\)
+and \(J(-1)=-\nu I(-1)\) in the first equation gives
+\[
+ \mu I(1)^2=12\mu m^2+16\nu n^2,\qquad
+ \nu I(-1)^2=16\mu m^2+12\nu n^2.
+\]
+Dividing by \(4\mu m^2\) and \(4\nu n^2\), respectively, subtracting
+three and multiplying yields
+\[
+ \left[\left(\frac{I(1)}{2m}\right)^2-3\right]
+ \left[\left(\frac{I(-1)}{2n}\right)^2-3\right]=16 .
+\]
+For any \(x\in\Q\), \(v_2(x^2-3)\le1\). An even reduced denominator
+gives negative valuation, and for an odd denominator \(x^2\) reduces
+to zero or one modulo four. The left side has valuation at most two,
+whereas the right side has valuation four.
+
+\subsection{The pair of order two}\label{sec:two}
+By \eqref{eq:CD},
+\[
+ C^2=\frac{5+w}{3-w},\qquad D^2=\frac{5-w}{3+w},\qquad
+ R_C=3C^2D^2-C^2-D^2-5=0 .
+\]
+This is the only relation up to a scalar in bidegree at most \((2,2)\).
+Indeed \(D^2=(C^2+5)/(3C^2-1)\) has simple zeros as a function of
+\(C\), so \(R_C\) is irreducible over \(\Q(C)\) as a polynomial in \(D\).
+It is primitive over \(\Q[C]\), hence divides every relation by Gauss's
+lemma. Degrees in each variable add under multiplication.
+
+Put \(p=b/2,\ q_0=-c/2\). Using
+\((C^2-1)/2=(1+w)/(3-w)\) and
+\((D^2-1)/2=(1-w)/(3+w)\), the second row of \eqref{eq:pairs}
+requires the polynomial identity
+\begin{equation}\label{eq:two}
+\begin{aligned}
+ &(a_0+a_1C+a_2D+a_3CD)(b_0+b_1C+b_2D+b_3CD)\\
+ &\hspace{18mm}=p(C^2-1)D+q_0(D^2-1)C-kCD+\lambda R_C .
+\end{aligned}
+\end{equation}
+
+If \(\lambda=0\), the coefficients at the four corners of the
+bidegree square give \(a_i b_i=0\) for all \(i\). The four edge
+coefficients, those of \(C,D,C^2D,CD^2\), are nonzero. Thus each index
+occurs in exactly one factor, and adjacent indices along the cycle
+\(0,1,3,2,0\) occur in opposite factors. After interchange the product is
+\((a_0+a_3CD)(b_1C+b_2D)\), with all four coefficients nonzero.
+There is no \(CD\) term, so \(k=0\). Comparing the four edge terms
+gives \(a_3/a_0=-p/q_0=-q_0/p\), hence \(b=c\), which is excluded
+when \(k=0\).
+
+If \(\lambda\ne0\), divide one factor and the right side by
+\(\lambda\). The corner coefficients are now \(-5,-1,-1,3\).
+By reciprocal rescaling the left side becomes
+\[
+          (1+uC+vD+hCD)(-5-C/u-D/v+3CD/h).
+\]
+The coefficients of \(C\) and \(CD^2\) sum to zero, as do those of
+\(D\) and \(C^2D\). Hence
+\[
+ 1/u+5u=3v/h-h/v,\qquad 1/v+5v=3u/h-h/u .
+\]
+Multiply by \(u,v\), respectively, and subtract to get
+\((u^2-v^2)(5+h/(uv))=0\). The choice \(h=-5uv\) would give
+\(1=-3/5\) in the first equation. Thus \(v=\epsilon u\) with
+\(\epsilon=\pm1\), and \(h_0=\epsilon h\) satisfies
+\[
+ h_0^2+(1+5u^2)h_0-3u^2=0 .
+\]
+Its discriminant \(1+22u^2+25u^4\) must be a square \(W_0^2\) in
+\(\Q\). Then \((1/u^2,W_0/u^3)\) is a rational point on \(E_1\)
+with nonzero abscissa, contradicting Lemma~\ref{lem:points}.
+
+\subsection{Opposite classes of order four}\label{sec:four}
+Write the two nonzero coefficient vectors in the last row of
+\eqref{eq:pairs} as \(v=(a,b',c',d)\) and \(v'=(e,f,g,h)\).
+By \eqref{eq:bases} we need
+\[
+ T=(3-AB)(a+b'A+c'C+dAC)(e+fB+gC+hBC).
+\]
+Since \((3-AB)C=A-B\) and \((3-AB)C^2=5+AB\), the right side is
+\begin{align*}
+ G={}&(3-AB)(a+b'A)(e+fB)\\
+ &+(A-B)\big((a+b'A)(g+hB)+(c'+dA)(e+fB)\big)\\
+ &+(5+AB)(c'+dA)(g+hB).
+\end{align*}
+On the other hand, the section \eqref{eq:section} is
+\[
+ T=-k(A^2-B^2)+(b-c)A(1+B^2)+(b+c)B(1+A^2).
+\]
+By \eqref{eq:biquad}, the same primitive polynomial argument as in
+Section~\ref{sec:two} applies, since \((15-A^2)/(1+A^2)\) is not a
+square in \(\Q(A)\). Thus we have the polynomial identity
+\[
+ G-T=\lambda(A^2B^2+A^2+B^2-15).
+\]
+Write \(G_{ij}=[A^iB^j]G\). Then \(G_{22},G_{20},G_{12},G_{21}\)
+equal \(\lambda,\lambda-k,b-c,b+c\), respectively.
+Eliminating these four parameters leaves
+\begin{equation}\label{eq:tests}
+\begin{gathered}
+ G_{00}+15G_{22}=0,\qquad G_{02}+G_{20}-2G_{22}=0,\qquad G_{11}=0,\\
+ G_{10}-G_{12}=0,\qquad G_{01}-G_{21}=0.
+\end{gathered}
+\end{equation}
+Each equation is linear in \(e,f,g,h\). Reading its coefficients in
+that order gives a row of the matrix in \(M(v)(v')^{\mathsf T}=0\),
+\begin{equation}\label{eq:matrix}
+ M(v)=
+ \begin{pmatrix}
+ 3a&-15b'&5c'&15d\\
+ d&2b'-c'&b'&-a-2d\\
+ -a-d&3b'+c'&c'-b'&a+5d\\
+ 3b'+c'&a+d&a+5d&b'-c'\\
+ b'-c'&3a-d&-a-d&5c'-b'
+ \end{pmatrix}.
+\end{equation}
+For example \(G_{00}=3ae+5c'g\) and \(G_{22}=-b'f+dh\) give the first
+row. No coefficient of \(v\) or \(v'\) has been inverted. As \(v'\ne0\),
+this matrix must have rank at most three. We next prove that it has
+rank four for every nonzero rational \(v\).

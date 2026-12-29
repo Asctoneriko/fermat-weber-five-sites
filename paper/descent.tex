@@ -1,0 +1,149 @@
+\section{Two descents by a 2-isogeny}\label{sec:descent}
+
+We prove Lemma~\ref{lem:points}. Both rows admit the same descent, with
+only five square classes to exclude in total.
+
+\subsection{The two kernels}
+For \(\alpha,\beta\in\Q\) with
+\(\beta(\alpha^2-4\beta)\ne0\), set
+\[
+ E_{\alpha,\beta}:\quad y^2=x(x^2+\alpha x+\beta),\qquad
+ \beta'=\alpha^2-4\beta,\qquad E'=E_{-2\alpha,\beta'} .
+\]
+The map to \(E'\) on \(x\ne0\) is
+\begin{equation}\label{eq:isog}
+ \phi(x,y)=(X,Y)=
+ \left(x+\alpha+\frac{\beta}{x},\
+                  y\left(1-\frac{\beta}{x^2}\right)\right).
+\end{equation}
+Indeed \(X=(y/x)^2\) and
+\((X-\alpha)^2-4\beta=(x-\beta/x)^2\), giving the target equation.
+The map extends to the smooth projective models
+\cite[Tag \taglink{0BXZ}]{Stacks}. The only poles of \(X\) are \(O\)
+and \((0,0)\), so precisely these points map to \(O'\).
+The nonconstant map preserves origins and is a group homomorphism
+\cite[II, \S1, pp.~49--50]{Milne}. Generically \(x\) satisfies
+\(x^2+(\alpha-X)x+\beta=0\) and \(y\) is recovered from \(x,Y\).
+Thus the degree is at most two, and the kernel gives equality.
+
+Repeat \eqref{eq:isog} on \(E'\), then divide the coordinates on
+\(E_{4\alpha,16\beta}\) by \(4,8\), respectively. Denote the resulting
+map to \(E_{\alpha,\beta}\) by \(\psi\).
+Substitution and the tangent formula with slope
+\((3x^2+2\alpha x+\beta)/(2y)\) yield
+\[
+              x(\psi\phi(P))=\frac{(x^2-\beta)^2}{4y^2}=x(2P).
+\]
+The equality extends as maps to \(\PP^1\). Points with the same
+abscissa are equal up to sign, so on \(G=E_{\alpha,\beta}(\Q)\)
+we have \(\psi\phi G=2G\), since both images are closed under negation.
+
+Define a square class map \(\delta:G\to\Q^\times/\Q^{\times2}\) by
+\[
+       O\mapsto[1],\qquad (0,0)\mapsto[\beta],\qquad
+       (x,y)\mapsto[x]\quad(x\ne0).
+\]
+It is a homomorphism. A line \(y=\ell x+v\) meets the cubic in three
+points counted with multiplicity whose abscissas have product \(v^2\).
+If \(v=0\), one abscissa is zero and the other two have product
+\(\beta\), so the assigned classes still multiply to one.
+Vertical lines give \(P,-P,O\), and the line at infinity gives \(3(O)\).
+The chord-and-tangent law and invariance under negation give the claim.
+
+Write \(G'=E'(\Q)\) and let \(\delta'\) be the analogous map. We have
+\begin{equation}\label{eq:kernels}
+                 \ker\delta'=\phi G,\qquad \ker\delta=\psi G'.
+\end{equation}
+For the first assertion, suppose \(X=s_0^2\ne0\) for
+\((X,Y)\in G'\) and \(s_0\in\Q\). Set
+\[
+        x_\pm=(X-\alpha\pm Y/s_0)/2,\qquad x_+x_-=\beta .
+\]
+Taking \(x=x_+,\ y=s_0x\) gives a point of \(G\), since
+\(x+\beta/x=X-\alpha\), and \(s_0(x-\beta/x)=Y\) gives the required
+image. The converse for \(X\ne0\) follows from \(X=(y/x)^2\).
+The target \((0,0)\) has a rational preimage precisely when
+\(x^2+\alpha x+\beta=0\) has a rational root, equivalently when
+\([\beta']=[1]\). Finally \(O'\) has class \([1]\) and preimage \(O\).
+Repeating the argument proves the second assertion, since division
+of the abscissa by four preserves its square class and
+\([16\beta]=[\beta]\) at the exceptional point.
+
+\subsection{Local restrictions}
+For integral \(\alpha,\beta\), every class in the image has a signed
+squarefree representative \(d\mid\beta\). In fact, for a prime
+\(\ell\nmid\beta\) and \(x\ne0\), negative valuation of \(x\) makes
+\(3v_\ell(x)\) the valuation of the right side of the curve equation,
+and positive valuation makes it \(v_\ell(x)\). Either must be even.
+Write \(x=d(m/n)^2\) in coprime integers \(m,n\). With
+\(N=yn^3/(dm)\) we obtain
+\begin{equation}\label{eq:quartic}
+           N^2=dm^4+\alpha m^2n^2+(\beta/d)n^4 .
+\end{equation}
+The right side is integral, so \(N\) is integral. For \(O\) take
+\(d=1,(m,n)=(1,0),N=1\). For \((0,0)\) take the signed squarefree
+representative of \(\beta\), with \((m,n)=(0,1), N^2=\beta/d\).
+Thus \eqref{eq:quartic} is necessary also at the exceptional points.
+
+For \(E\) the parameters are \((14,-15)\). The target is
+\(E_{-28,256}\), which becomes \(E_0\) on dividing coordinates by
+\(4,8\). This preserves all square classes, including \([256]=[16]\)
+at zero. For \(E_2\) the parameters are \((-11,24)\), and the target
+is already \(E_1\). Here are the five exclusions needed.
+\begin{equation}\label{eq:local}
+\begin{array}{@{}crlc@{}}
+\toprule
+ \text{Curve}&d&\text{Quartic form}&\text{Modulus}\\
+\midrule
+ E&-1&-m^4+14m^2n^2+15n^4&16\\
+ E_0&2&2m^4-7m^2n^2+8n^4&9\\
+ E_1&-1&-m^4+22m^2n^2-25n^4&3\\
+ E_1&5&5m^4+22m^2n^2+5n^4&3\\
+ E_1&-5&-5m^4+22m^2n^2-5n^4&16\\
+\bottomrule
+\end{array}
+\end{equation}
+
+Put \(s=m^2+n^2\). Modulo \(16\) the first and last rows reduce to
+\(-s^2\) and \(-5s^2\). If exactly one of \(m,n\) is odd,
+\(s^2\equiv1\) or \(9\), giving \(15,7\) or \(11,3\), respectively.
+If both are odd, \(s^2\equiv4\), giving \(12\) in either row.
+None of these is a square modulo \(16\).
+
+Modulo three the third and fourth rows are both \(-s^2\).
+Coprimality gives \(s\not\equiv0\pmod3\), so the residue is two.
+In row two, if \(3\mid mn\), coprimality again gives residue two.
+Otherwise write \(m^2=1+3i,\ n^2=1+3j\).
+The expression is \(3-9i+27j\equiv3\pmod9\), impossible for a square.
+
+\subsection{Exhaustion of the rational points}
+For \(E\), the candidates \(\pm1,\pm3,\pm5,\pm15\) form a group
+of order eight. Since \(-1\) is excluded, the image has order at most
+four. On \(E_0\), the factor \(x^2-7x+16\) is everywhere positive, so
+only \(1,2\) are possible, and \(2\) is excluded. On \(E_2\) no negative
+abscissa is possible, leaving \(1,2,3,6\). For \(E_1\) the candidates
+are \(1,-1,5,-5\), of which only \(1\) remains.
+
+Thus for each source, \(\#\im\delta\le4\) and the target image of
+\(\delta'\) is trivial. Equation \eqref{eq:kernels} gives
+\(\phi G=G'\) and \(\ker\delta=\psi G'=\psi\phi G=2G\).
+The Mordell--Weil theorem \cite[IV, p.~101]{Milne} gives finite
+generation. Each source has all four points of order dividing two
+rational, so the structure theorem for finitely generated abelian
+groups yields
+\[
+           4\cdot 2^{\rank G}=[G:2G]=\#\im\delta\le4.
+\]
+Both source groups are finite.
+
+Both cubics have distinct roots modulo seven. For clarity, the
+integral change \(X=9x+3\alpha,\ Y=27y\) gives a short Weierstrass
+equation and is invertible modulo seven. At this prime of good reduction
+the full rational torsion subgroup injects into the reduced group
+\cite[II, Corollary~5.7]{Milne}. For \(x=0,\ldots,6\) the numbers of
+ordinates on \(E\) are \(1,1,0,0,2,2,1\), and on \(E_2\) they are
+\(1,1,0,1,0,0,0\), using the nonzero squares \(1,2,4\).
+Including \(O\) gives bounds of eight and four. The surjections with
+kernel of order two therefore give bounds of four and two on the target
+groups. The points in \eqref{eq:points} attain both bounds by direct
+substitution, proving Lemma~\ref{lem:points}.

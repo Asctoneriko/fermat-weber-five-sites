@@ -1,0 +1,57 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{Bajaj86}
+Chanderjit Bajaj, \emph{Proving geometric algorithm non-solvability: An
+  application of factoring polynomials}, J. Symbolic Comput. \textbf{2} (1986),
+  99--102,
+  \href{https://doi.org/10.1016/S0747-7171(86)80015-3}{doi:10.1016/S0747-7171(86)80015-3}.
+
+\bibitem{Bajaj88}
+\bysame, \emph{The algebraic degree of geometric optimization problems},
+  Discrete Comput. Geom. \textbf{3} (1988), 177--191,
+  \href{https://doi.org/10.1007/BF02187906}{doi:10.1007/BF02187906}.
+
+\bibitem{Milne}
+James~S. Milne, \emph{Elliptic curves}, BookSurge Publishers, 2006,
+  \href{https://www.jmilne.org/math/Books/ectext6.pdf}{First edition, author's
+  online text}.
+
+\bibitem{NPS}
+Jiawang Nie, Pablo~A. Parrilo, and Bernd Sturmfels, \emph{Semidefinite
+  representation of the {$k$}-ellipse}, Algorithms in Algebraic Geometry
+  (Alicia Dickenstein, Frank-Olaf Schreyer, and Andrew~J. Sommese, eds.), IMA
+  Vol. Math. Appl., vol. 146, Springer, New York, 2008,
+  \href{https://doi.org/10.1007/978-0-387-75155-9_7}{doi:10.1007/978-0-387-75155-9\_7},
+  pp.~117--132.
+
+\bibitem{Kobe}
+Kenta Nishiyama (ed.), \emph{Sturmfels sensei kara no mondai no kait\=osh\=u},
+  Kobe University, n.d., Solutions to the 2009 Tokyo course problems, in
+  Japanese,
+  \href{https://www.math.kobe-u.ac.jp/crest-c/2009-07/answer.pdf}{Problem~5,
+  pp.~4--5}.
+
+\bibitem{Namin}
+Mahsa Sayyary~Namin, \emph{Real algebraic geometry of the sextic curves}, Ph.D.
+  thesis, Universit{\"a}t Leipzig, 2021,
+  \href{https://nbn-resolving.org/urn:nbn:de:bsz:15-qucosa2-741471}{Chapter~5,
+  The algebraic degree of the Fermat--Weber point, pp.~103--115}.
+
+\bibitem{Tokyo}
+Bernd Sturmfels, \emph{Convex algebraic geometry at the {University of Tokyo}},
+  Problems for the short course, July 8--9, 2009,
+  \href{https://sites.math.washington.edu/~thomas/frg/tokyo.pdf}{Problem~5,
+  p.~2}.
+
+\bibitem{Stacks}
+{The Stacks Project Authors}, \emph{{The Stacks Project}},
+  \url{https://stacks.math.columbia.edu/}.
+
+\end{thebibliography}

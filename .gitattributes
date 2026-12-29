@@ -1,0 +1,2 @@
+# Preserve the submitted bytes, including mixed line endings in locked proofs.
+* -text whitespace=cr-at-eol
