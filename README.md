@@ -55,7 +55,7 @@ For the ordinary Lean build, use the [pinned Lean 4.37.1 toolchain](lean-toolcha
 
 For the full sandbox review, begin in a **separate clean Linux checkout** before running `lake build` there. Follow the [environment and isolation instructions](docs/Verification.md), then run `bash scripts/review.sh ../review-001`.
 
-**Verification status.** The full comparator accepted all 17 frozen statements with all six kernels. The two 122-declaration axiom reports agree across Windows and Linux. The separate default check, formal negative control and restoration are pending. See the [review record](docs/Results.md) and [machine-readable summary](docs/Audit.json).
+**Local verification passed on 29 December 2026.** All six kernels accepted the default solution and the complete comparison against all 17 frozen statements. The comparator rejected a deliberately altered `FW.example8` and accepted the original under the same configuration. The Windows and Linux axiom audits agree on all 122 declarations. [Review record](docs/Results.md) · [Machine-readable summary](docs/Audit.json)
 
 ## Attribution
 

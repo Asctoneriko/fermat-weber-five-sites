@@ -1,18 +1,14 @@
 # Local review record
 
-**29 December 2026 · Interim report on the frozen Lean submission**
+**29 December 2026 · All required local checks passed**
 
-| Check | Outcome |
-| --- | --- |
-| Ordinary build and type checks on Windows and Linux | Passed for all 17 targets |
-| Axiom inspection | Matching reports for 17 targets and 105 supporting declarations |
-| Sandbox probes with small test inputs | Expected acceptance and rejection observed |
-| Full `lake check --paranoid` | Awaiting verdict |
-| Full `lake comparator --paranoid` | Accepted for all 17 statements by all six kernels |
-| Deliberate mismatch for `FW.example8` and restoration of the original | Awaiting both formal judgments |
+All six kernels accepted the default solution and the full comparison against the 17 frozen statements. The comparator correctly rejected a deliberately altered statement. Under the same configuration, all six kernels then accepted the original.
 
-The build and axiom reports refer to the proof sources retained in this repository. The [48-file index](../freeze/submission.json) excludes the paper, arithmetic scripts and editorial additions. The [distribution checksums](../SHA256SUMS) cover those files as well. A hosted GitHub Actions run is outside this local record.
+[Machine-readable summary](Audit.json) · [Reproduction instructions](Verification.md) · [Correspondence with the manuscript](TheoremMap.md)
 
+## Scope
+
+The checks cover the [48 submitted files](../freeze/submission.json). That index excludes the manuscript, arithmetic scripts and editorial additions. The [repository checksums](../SHA256SUMS) cover those materials as well. The manual GitHub Actions workflow has not been run.
 
 Submission SHA-256 (digest of [the indexed snapshot](../freeze/submission.json))
 
@@ -30,14 +26,32 @@ All 17 frozen targets have proofs without additional mathematical assumptions, i
 
 ## Linux sandbox
 
-The [machine-readable summary](Audit.json) identifies the 17 declarations, the SHA-256 digests of the source manifest and recorded reports, and the judgments received so far. It excludes private paths and logs. Times are in UTC.
+Local runs used an ordinary x86-64 Linux account, bubblewrap 0.9.0 and the official toolchain checkers. Both namespace probes and the small positive and deliberately wrong examples passed their expected tests. Each formal Lake invocation started without a .lake directory in a separate Linux copy. Verified local bare Git mirrors supplied the nine locked source trees during dependency resolution. No prior project objects, dependency builds or exports were supplied to these judgments.
 
-The comparator finished on 29 December 2026 at 09:15 UTC with exit code 0. Its configuration matched the fixed theorem list and permitted axioms. The report records successful builds and exports for both modules, statement comparison, axiom checking and acceptance by Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron.
+| Judgment | Exit | Sandbox | Result |
+|---|---:|---|---|
+| Default solution, all imported modules | 0 | On | Accepted, six kernels successful |
+| Complete 17-name challenge | 0 | On | Accepted, six kernels successful |
+| Deliberately wrong `FW.example8` | 1 | On | Expected statement mismatch after both builds and exports |
+| Restored `FW.example8`, identical single-target configuration | 0 | On | Accepted, six kernels successful |
 
-The separate default-solution check is still pending in this snapshot. The formal negative control requires rejection of the deliberately changed `FW.example8` for the expected reason and acceptance of the restored version. The small sandbox probes use different inputs. See the [acceptance criteria](Verification.md).
+The full comparator matched the ordered roster exactly. No subset was used. Every required positive step succeeded, including the statement and definition comparison where applicable. The three positive judgments each recorded success for Lean default, Lean paranoid, lean4lean, nanoda, con-leche and con-ron. In the negative test, the only changed source was `Solution.lean`, with its final target replaced by a proof of `True`. The rejection named `FW.example8`. The subsequent axiom and kernel steps in that negative run were skipped as expected.
 
-The local runs used an ordinary Linux account on x86-64, bubblewrap 0.9.0 and the bundled checkers. Each formal judgment began in a separate tree without `.lake`. Verified Git mirrors supplied the nine pinned dependency trees. Project builds, dependency builds and exports were generated afresh for each formal judgment.
+For the default check, nanoda reported that it skipped the exported but unpermitted `sorryAx` declaration. The same line appeared in a default check of a tiny reflexivity proof. Lean 4.37.1 declares that constant in `Init/Prelude.lean`. The axiom scan in `Lake/Check/Axioms.lean` checks dependencies. The default use list was exactly `propext, Classical.choice, Quot.sound`. No solution proof depends on `sorryAx`. It was never permitted. The full comparator accepted all 17 declarations.
 
-## Companion materials
+## Raw report fingerprints
 
-The [two Python checks](../computations/) completed successfully on Python 3.12. Both recovered the same normalized determinant counts. The [paper](../paper/paper.pdf) was built with Tectonic 0.17.0. Neither check changes the formal review status.
+| Report | SHA-256 |
+|---|---|
+| check | `56b7571514424ff46312e99620edd362589c4ee2543f417728063cbe74ce75a7` |
+| comparator | `ab3ac737c12732053daaf886db3cea370902eaf523934155e6e8771eaa9e8b5c` |
+| negative | `13ae6c22dfb95d474bcd3937c614fc85f9704ae970b26219b9057dcf3f9e5e7a` |
+| baseline | `839dd25f7d82f9afccbf8950b6d95f85fa9b5913b59cdcb8ab6cb8f83de5cb18` |
+
+The [summary](Audit.json) records the outcome of each run, including the expected failure for the altered statement. The two single-target configurations were byte-identical. Raw logs and machine-specific paths are excluded from this repository.
+
+## Rebuild and companion materials
+
+The extracted Lean source archive was rebuilt independently. Its 17 type checks passed and its 122-declaration axiom report matched the Windows and Linux reports byte for byte. The repository retains every file in the 48-file index without modification.
+
+The [two Python programs](../computations/) agreed on the normalized determinant counts. Recompiling the [manuscript](../paper/paper.pdf) using the same fonts, fixed build time and Tectonic 0.17.0 reproduced the PDF and bibliography byte for byte. See the [paper instructions](../paper/README.md).

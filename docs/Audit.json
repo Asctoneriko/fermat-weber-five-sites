@@ -32,12 +32,35 @@
       "types_checked": 17,
       "axiom_checks": 122,
       "axioms_sha256": "4e4a251b4826d6a5a1b8fc3f31a0d9c31ef1732283a8151bd368738c6fe8d073",
-      "finished": "2026-12-29T08:40:14.627081+00:00"
+      "finished": "2026-12-29T08:40:14.627081+00:00",
+      "default_solution_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   },
   "sandbox": {
     "check": {
-      "status": "pending"
+      "status": "accepted",
+      "sandboxed": true,
+      "exit": 0,
+      "finished": "2026-12-29T10:04:37.310805+00:00",
+      "report_sha256": "56b7571514424ff46312e99620edd362589c4ee2543f417728063cbe74ce75a7",
+      "steps_passed": [
+        "resolve_dependencies",
+        "build_report",
+        "check_axioms"
+      ],
+      "kernel_reports": {
+        "nanoda": "success",
+        "lean4lean": "success",
+        "con-ron": "success",
+        "con-leche": "success",
+        "Lean paranoid": "success",
+        "Lean default": "success"
+      },
+      "expected_mismatch": null
     },
     "comparator": {
       "status": "accepted",
@@ -65,10 +88,65 @@
       "expected_mismatch": null
     },
     "negative": {
-      "status": "pending"
+      "status": "failure",
+      "sandboxed": true,
+      "exit": 1,
+      "finished": "2026-12-29T09:42:09.170797+00:00",
+      "report_sha256": "13ae6c22dfb95d474bcd3937c614fc85f9704ae970b26219b9057dcf3f9e5e7a",
+      "steps_passed": [
+        "resolve_dependencies",
+        "build_challenge",
+        "export_challenge",
+        "build_solution",
+        "export_solution"
+      ],
+      "kernel_reports": {
+        "nanoda": "skipped",
+        "lean4lean": "skipped",
+        "con-ron": "skipped",
+        "con-leche": "skipped",
+        "Lean paranoid": "skipped",
+        "Lean default": "skipped"
+      },
+      "expected_mismatch": "FW.example8"
     },
     "baseline": {
-      "status": "pending"
+      "status": "accepted",
+      "sandboxed": true,
+      "exit": 0,
+      "finished": "2026-12-29T10:11:07.101318+00:00",
+      "report_sha256": "839dd25f7d82f9afccbf8950b6d95f85fa9b5913b59cdcb8ab6cb8f83de5cb18",
+      "steps_passed": [
+        "resolve_dependencies",
+        "build_challenge",
+        "export_challenge",
+        "build_solution",
+        "export_solution",
+        "compare_statements",
+        "check_axioms"
+      ],
+      "kernel_reports": {
+        "nanoda": "success",
+        "lean4lean": "success",
+        "con-ron": "success",
+        "con-leche": "success",
+        "Lean paranoid": "success",
+        "Lean default": "success"
+      },
+      "expected_mismatch": null
     }
-  }
+  },
+  "lean_archive_rebuild": {
+    "types_checked": 17,
+    "axiom_checks": 122,
+    "axioms_sha256": "4e4a251b4826d6a5a1b8fc3f31a0d9c31ef1732283a8151bd368738c6fe8d073"
+  },
+  "controls": {
+    "target": "FW.example8",
+    "configuration_sha256": "b8f561f9b990440c30abc9817f3785af8ef61fd9f9a43c726711a291769edbf2",
+    "same_configuration": true,
+    "mismatch_identified": true,
+    "restored_target_accepted": true
+  },
+  "review_status": "passed"
 }
