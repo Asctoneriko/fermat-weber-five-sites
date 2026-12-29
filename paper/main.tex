@@ -75,6 +75,22 @@ rules out the last product.
 \input{determinant}
 \appendix
 \input{descent}
+\par\medskip
+\noindent\textbf{Formal verification.}
+A separate Lean~4.37.1 development proves the classification in
+Theorem~\ref{thm:geometry}, the four realizations in
+Section~\ref{sec:heights}, and Theorem~\ref{thm:factor}.
+To rule out a quartic divisor \(p\), it uses two integer descents and
+linear algebra in \(\Q[X]/(p)\) in place of the divisor-class argument.
+All six verification kernels accepted the proofs in a comparison against
+17 statements fixed in advance.
+
+\smallskip
+\noindent\textbf{Use of AI.}
+AI assistants helped develop and check the mathematical arguments,
+search the literature and draft the manuscript. They formulated the Lean
+statements, developed the alternative proof and wrote and tested the
+Lean and Python code.
 \bibliographystyle{amsplain}
 \bibliography{references}
 \end{document}

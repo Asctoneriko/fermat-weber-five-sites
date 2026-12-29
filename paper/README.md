@@ -44,7 +44,7 @@ are still changing. Page breaks can vary with the TeX distribution.
 
 | File | Contents |
 | --- | --- |
-| `main.tex` | Preamble, title, authors, equal contribution, abstract and input order |
+| `main.tex` | Preamble, title, authors, equal contribution, abstract, input order, formal verification and AI disclosure (p. 15) |
 | `introduction.tex` | The two main theorems, prior work and proof outline |
 | `median.tex` | Rational similarity, real root selection and four lattice examples |
 | `curve.tex` | Fixed curve, zero scheme and parity |
